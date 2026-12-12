@@ -90,6 +90,23 @@ Objects('dictionary', () => {
 	different(foo, bar);
 });
 
+Objects('Error name and message', () => {
+	same(new Error('unavailable'), new Error('unavailable'));
+	different(new Error('unavailable'), new Error('permission denied'));
+	different({ error: new TypeError('first') }, { error: new TypeError('second') });
+
+	const one = new Error('unavailable');
+	const two = new Error('unavailable');
+	Object.defineProperty(one, 'name', { value: 'Unavailable' });
+	Object.defineProperty(two, 'name', { value: 'Other', writable: true });
+	different(one, two);
+
+	two.name = one.name;
+	same(one, two);
+	two.status = 404;
+	different(one, two);
+});
+
 Objects.run();
 
 // ---

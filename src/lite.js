@@ -16,6 +16,7 @@ export function dequal(foo, bar) {
 		}
 
 		if (!ctor || typeof foo === 'object') {
+			if (foo instanceof Error && bar instanceof Error && (foo.name !== bar.name || foo.message !== bar.message)) return false;
 			len = 0;
 			for (ctor in foo) {
 				if (has.call(foo, ctor) && ++len && !has.call(bar, ctor)) return false;
