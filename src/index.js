@@ -1,8 +1,11 @@
 var has = Object.prototype.hasOwnProperty;
 
-function find(iter, tar, key) {
+function find(iter, tar, seen, key) {
 	for (key of iter.keys()) {
-		if (dequal(key, tar)) return key;
+		if (!seen.has(key) && dequal(key, tar)) {
+			seen.add(key);
+			return key;
+		}
 	}
 }
 
@@ -25,10 +28,11 @@ export function dequal(foo, bar) {
 			if (foo.size !== bar.size) {
 				return false;
 			}
+			ctor = new Set;
 			for (len of foo) {
 				tmp = len;
 				if (tmp && typeof tmp === 'object') {
-					tmp = find(bar, tmp);
+					tmp = find(bar, tmp, ctor);
 					if (!tmp) return false;
 				}
 				if (!bar.has(tmp)) return false;
@@ -40,10 +44,11 @@ export function dequal(foo, bar) {
 			if (foo.size !== bar.size) {
 				return false;
 			}
+			ctor = new Set;
 			for (len of foo) {
 				tmp = len[0];
 				if (tmp && typeof tmp === 'object') {
-					tmp = find(bar, tmp);
+					tmp = find(bar, tmp, ctor);
 					if (!tmp) return false;
 				}
 				if (!dequal(len[1], bar.get(tmp))) {
@@ -64,10 +69,15 @@ export function dequal(foo, bar) {
 		}
 
 		if (ArrayBuffer.isView(foo)) {
-			if ((len=foo.byteLength) === bar.byteLength) {
-				while (len-- && foo[len] === bar[len]);
+			if ((len=foo.length) === bar.length) {
+				while (len--) {
+					if (foo[len] !== bar[len] && !(foo[len] !== foo[len] && bar[len] !== bar[len])) {
+						return false;
+					}
+				}
+				return true;
 			}
-			return len === -1;
+			return false;
 		}
 
 		if (!ctor || typeof foo === 'object') {

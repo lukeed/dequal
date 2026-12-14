@@ -355,6 +355,13 @@ Maps('keys :: value-based', () => {
 	);
 });
 
+Maps('keys :: duplicate-equivalent keys', () => {
+	different(
+		new Map([[{ a: 1 }, 1], [{ a: 1 }, 1]]),
+		new Map([[{ a: 1 }, 1], [{ a: 2 }, 1]]),
+	);
+});
+
 Maps.run();
 
 // ---
@@ -404,6 +411,17 @@ Sets('complex', () => {
 
 	world.add('foo');
 	same(hello, world);
+});
+
+Sets('complex :: duplicate-equivalent values', () => {
+	different(
+		new Set([{ a: 1 }, { a: 1 }]),
+		new Set([{ a: 1 }, { a: 2 }]),
+	);
+	same(
+		new Set([{ a: 1 }, { a: 1 }]),
+		new Set([{ a: 1 }, { a: 1 }]),
+	);
 });
 
 Sets.run();
@@ -511,6 +529,11 @@ TypedArrays('DataView', () => {
 		new DataView(hello.buffer),
 		new DataView(world.buffer)
 	);
+});
+
+TypedArrays('Float64Array :: NaN', () => {
+	same(new Float64Array([NaN, 1]), new Float64Array([NaN, 1]));
+	different(new Float64Array([NaN]), new Float64Array([1]));
 });
 
 TypedArrays.run();
