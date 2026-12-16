@@ -53,10 +53,10 @@ export function dequal(foo, bar) {
 			return true;
 		}
 
-		if (ctor === ArrayBuffer) {
+		if (foo instanceof ArrayBuffer) {
 			foo = new Uint8Array(foo);
 			bar = new Uint8Array(bar);
-		} else if (ctor === DataView) {
+		} else if (foo instanceof DataView) {
 			if ((len=foo.byteLength) === bar.byteLength) {
 				while (len-- && foo.getInt8(len) === bar.getInt8(len));
 			}

@@ -513,6 +513,30 @@ TypedArrays('DataView', () => {
 	);
 });
 
+TypedArrays('ArrayBuffer subclasses', () => {
+	class BufferSubclass extends ArrayBuffer {}
+	const a = new BufferSubclass(2);
+	const b = new BufferSubclass(2);
+
+	same(a, b);
+	different(a, new BufferSubclass(3));
+	new Uint8Array(b)[1] = 1;
+	different(a, b);
+});
+
+TypedArrays('DataView subclasses', () => {
+	class ViewSubclass extends DataView {}
+	const left = new Uint8Array([3, 1, 2]);
+	const right = new Uint8Array([9, 1, 2]);
+	const a = new ViewSubclass(left.buffer, 1, 2);
+	const b = new ViewSubclass(right.buffer, 1, 2);
+
+	same(a, b);
+	different(a, new ViewSubclass(right.buffer, 1, 1));
+	right[2] = 5;
+	different(a, b);
+});
+
 TypedArrays.run();
 
 // ---
