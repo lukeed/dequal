@@ -162,6 +162,25 @@ RegExps.run();
 
 // ---
 
+const URLSearchParamss = suite('URLSearchParams');
+
+URLSearchParamss('URLSearchParams', () => {
+	same(new URLSearchParams('foo=bar'), new URLSearchParams('foo=bar'));
+	same(new URLSearchParams(), new URLSearchParams());
+	same(new URLSearchParams('a=1&a=2'), new URLSearchParams('a=1&a=2'));
+
+	different(new URLSearchParams('foo=bar'), new URLSearchParams('foo=baz'));
+	different(new URLSearchParams('foo=bar'), new URLSearchParams());
+	different(new URLSearchParams(), new URLSearchParams('foo=bar'));
+	different(new URLSearchParams('a=1&a=2'), new URLSearchParams('a=2&a=1'));
+	different(new URLSearchParams('a=1'), new URLSearchParams('a=1&a=1'));
+});
+
+// The global was added in Node.js v10.
+if (typeof URLSearchParams === 'function') URLSearchParamss.run();
+
+// ---
+
 const Functions = suite('Function');
 
 Functions('Functions', () => {
