@@ -1,6 +1,5 @@
 import { suite } from 'uvu';
 import * as assert from 'uvu/assert';
-import { URLSearchParams } from 'url';
 import { dequal } from '../src/lite';
 
 function same(a, b) {
@@ -177,7 +176,8 @@ URLSearchParamss('URLSearchParams', () => {
 	different(new URLSearchParams('a=1'), new URLSearchParams('a=1&a=1'));
 });
 
-URLSearchParamss.run();
+// The global was added in Node.js v10.
+if (typeof URLSearchParams === 'function') URLSearchParamss.run();
 
 // ---
 
