@@ -90,6 +90,20 @@ Objects('dictionary', () => {
 	different(foo, bar);
 });
 
+Objects('symbol keys', () => {
+	const key = Symbol('key');
+
+	same({ [key]: 1 }, { [key]: 1 });
+	different({ [key]: 1 }, { [key]: 2 });
+	different({ [key]: 1 }, {});
+	different({}, { [key]: 1 });
+	different({ [key]: 1 }, { [Symbol('key')]: 1 });
+
+	const foo = {};
+	Object.defineProperty(foo, key, { value: 1 });
+	same(foo, {});
+});
+
 Objects.run();
 
 // ---
