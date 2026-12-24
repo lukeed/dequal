@@ -7,7 +7,7 @@ function find(iter, tar, key) {
 }
 
 export function dequal(foo, bar) {
-	var ctor, len, tmp;
+	var ctor, len, tmp, keys;
 	if (foo === bar) return true;
 
 	if (foo && bar && (ctor=foo.constructor) === bar.constructor) {
@@ -76,7 +76,22 @@ export function dequal(foo, bar) {
 				if (has.call(foo, ctor) && ++len && !has.call(bar, ctor)) return false;
 				if (!(ctor in bar) || !dequal(foo[ctor], bar[ctor])) return false;
 			}
-			return Object.keys(bar).length === len;
+			if (Object.keys(bar).length !== len) return false;
+			if (!Object.getOwnPropertySymbols) return true;
+			keys = Object.getOwnPropertySymbols(foo);
+			len = 0;
+			for (tmp=0; tmp < keys.length; tmp++) {
+				ctor = keys[tmp];
+				if (Object.prototype.propertyIsEnumerable.call(foo, ctor)) {
+					len++;
+					if (!has.call(bar, ctor) || !dequal(foo[ctor], bar[ctor])) return false;
+				}
+			}
+			keys = Object.getOwnPropertySymbols(bar);
+			for (tmp=0; tmp < keys.length; tmp++) {
+				if (Object.prototype.propertyIsEnumerable.call(bar, keys[tmp])) len--;
+			}
+			return len === 0;
 		}
 	}
 
